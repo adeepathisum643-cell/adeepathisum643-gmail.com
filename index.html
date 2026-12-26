@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAVA NEXUS — Mobile & PC Game Hub</title>
+  <style>
+    :root {
+      --bg-dark: #090404;
+      --bg-card: rgba(20, 8, 8, 0.86);
+      --bg-card-hover: rgba(36, 11, 11, 0.95);
+      --red-primary: #ff1e2d;
+      --red-glow: rgba(255, 30, 45, 0.45);
+      --lava-orange: #ff5a00;
+      --gold-accent: #ffb703;
+      --text-main: #fff5f5;
+      --text-muted: #c9a7a7;
+      --border-red: rgba(255, 50, 50, 0.28);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Lava Wallpaper Background */
+    .lava-wallpaper {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 60, 0, 0.34), transparent 36%),
+        radial-gradient(circle at 82% 28%, rgba(255, 18, 45, 0.30), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(255, 115, 0, 0.28), transparent 45%),
+        linear-gradient(160deg, #070303 0%, #170505 45%, #090303 100%);
+      animation: lavaPulse 9s ease-in-out infinite alternate;
+    }
+
+    .lava-cracks {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.22;
+      background-image:
+        repeating-linear-gradient(
+          115deg,
+          transparent 0px,
+          transparent 46px,
+          rgba(255, 72, 0, 0.35) 47px,
+          rgba(255, 20, 40, 0.55) 49px,
+          transparent 51px
+        ),
+        repeating-linear-gradient(
+          65deg,
+          transparent 0px,
+          transparent 62px,
+          rgba(255, 130, 0, 0.22) 63px,
+          transparent 65px
+        );
+      filter: blur(0.6px);
+      animation: crackShift 14s linear infinite;
+    }
+
+    @keyframes lavaPulse {
+      0% { transform: scale(1); filter: hue-rotate(0deg); }
+      100% { transform: scale(1.04); filter: hue-rotate(10deg); }
+    }
+
+    @keyframes crackShift {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 180px 90px, -140px 120px; }
+    }
+
+    /* Header & Auth Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 3, 3, 0.85);
+      border-bottom: 1px solid var(--border-red);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff1e2d, #ff6a00);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: #fff;
+      box-shadow: 0 0 20px var(--red-glow);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .brand h1 span {
+      color: var(--red-primary);
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border-red);
+      background: rgba(28, 8, 8, 0.9);
+      color: var(--text-main);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      border-color: var(--red-primary);
+      box-shadow: 0 0 14px var(--red-glow);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d90429, #ff4500);
+      border: none;
+      color: #fff;
+    }
+
+    .btn-google {
+      background: #140808;
+      border: 1px solid rgba(255, 90, 90, 0.45);
+    }
+
+    .user-chip {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 30, 45, 0.14);
+      border: 1px solid var(--red-primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff1e2d, #ffb703);
+      color: #090404;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 22px 70px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      border: 1px solid var(--border-red);
+      border-radius: 22px;
+      padding: 28px;
+      background: linear-gradient(125deg, rgba(25, 6, 6, 0.9), rgba(12, 4, 4, 0.82));
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(255, 30, 45, 0.12);
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #ff7b00;
+      background: rgba(255, 90, 0, 0.15);
+      border: 1px solid rgba(255, 110, 0, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 span {
+      color: var(--red-primary);
+      text-shadow: 0 0 18px var(--red-glow);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: rgba(14, 4, 4, 0.85);
+      border: 1px solid var(--border-red);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--red-primary);
+    }
+
+    .stat-box span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: rgba(20, 7, 7, 0.85);
+      border: 1px solid var(--border-red);
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(217, 4, 41, 0.85), rgba(255, 90, 0, 0.75));
+      border-color: #ff4d4d;
+      box-shadow: 0 0 16px var(--red-glow);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-red);
+      background: rgba(16, 5, 5, 0.92);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--red-primary);
+      box-shadow: 0 0 12px var(--red-glow);
+    }
+
+    /* Section Headings */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 30px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-red);
+    }
+
+    .section-title h3 {
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title h3::before {
+      content: "";
+      width: 5px;
+      height: 20px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #ff1e2d, #ff7b00);
+    }
+
+    /* Grids & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-red);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--red-primary);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 30, 45, 0.25);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      background: rgba(255, 30, 45, 0.18);
+      color: #ff858d;
+      border: 1px solid rgba(255, 50, 50, 0.3);
+    }
+
+    .badge.store {
+      background: rgba(255, 140, 0, 0.16);
+      color: #ffb35c;
+      border-color: rgba(255, 140, 0, 0.35);
+    }
+
+    .card h4 {
+      font-size: 1.08rem;
+      margin-top: 6px;
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-footer .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 8px 12px;
+      font-size: 0.83rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: #120505;
+      border: 1px solid var(--red-primary);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 0 40px var(--red-glow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: #fff;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-red);
+      background: #090303;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    /* Playable Game Player Modal */
+    .game-frame-wrap {
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-red);
+      background: #060202;
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    canvas#miniArena {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hint-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="lava-wallpaper"></div>
+  <div class="lava-cracks"></div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">🔥</div>
+      <div>
+        <h1>Lava <span>Nexus</span> Hub</h1>
+        <p>Mobile (Android / iOS) &amp; PC Gaming • Play Store • App Store • Emulators</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div id="userChip" class="user-chip">
+        <div id="userAvatar" class="user-avatar">G</div>
+        <span id="userName">Gamer</span>
+        <button class="btn" id="logoutBtn" style="padding:4px 10px;font-size:0.75rem;">Logout</button>
+      </div>
+      <button class="btn btn-google" id="openAuthBtn">
+        <span>G</span> Sign in with Google / Gmail
+      </button>
+      <button class="btn btn-primary" id="openUpdateBtn">
+        + Add / Update Hub
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="hero-tag">Red &amp; Black Lava Edition</span>
+        <h2>ඕනෑම කෙනෙකුට <span>Mobile &amp; PC</span> Games එකම තැනකින්</h2>
+        <p>
+          Android, iOS සහ PC සඳහා Games සොයන්න, Online Games ක්‍රීඩා කරන්න, Play Store / App Store
+          සහ PC catalog පිරික්සන්න. PC පරිශීලකයන්ට Android games play කිරීමට අවශ්‍ය ඕනෑම වෙලාවක
+          <strong>PC Emulators</strong> ලබාගෙන Hub එක නිරන්තරයෙන් <strong>Update</strong> කරන්න.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="scrollToSection('gamesSection')">▶ Play &amp; Browse Games</button>
+          <button class="btn" onclick="scrollToSection('emulatorSection')">💻 PC Android Emulators</button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong id="statGamesCount">0</strong>
+          <span>Games &amp; Stores</span>
+        </div>
+        <div class="stat-box">
+          <strong id="statEmulatorsCount">0</strong>
+          <span>PC Emulators</span>
+        </div>
+        <div class="stat-box">
+          <strong>24/7</strong>
+          <span>Live Hub Update</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="tabs" id="platformTabs">
+        <button class="tab-btn active" data-filter="ALL">All</button>
+        <button class="tab-btn" data-filter="ONLINE">Online Playable</button>
+        <button class="tab-btn" data-filter="ANDROID">Android (Play Store)</button>
+        <button class="tab-btn" data-filter="IOS">iOS (App Store)</button>
+        <button class="tab-btn" data-filter="PC">PC Games</button>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Game, Store හෝ Emulator සොයන්න..." />
+      </div>
+    </div>
+
+    <!-- Games & Stores Section -->
+    <section id="gamesSection">
+      <div class="section-title">
+        <h3>Games &amp; Store Catalog (Online • Play Store • App Store • PC)</h3>
+        <span style="font-size:0.82rem;color:var(--text-muted);">ඕනෑම කෙනෙකුට Play / Open කළ හැක</span>
+      </div>
+      <div class="grid" id="gamesGrid"></div>
+    </section>
+
+    <!-- PC Emulators for Android Games Section -->
+    <section id="emulatorSection">
+      <div class="section-title">
+        <h3>PC Emulators — Android Games on PC</h3>
+        <span style="font-size:0.82rem;color:var(--text-muted);">PC එකේ Android games ගහන්න අවශ්‍ය වෙලාවට ගන්න</span>
+      </div>
+      <div class="grid" id="emulatorsGrid"></div>
+    </section>
+  </main>
+
+  <!-- Google / Gmail Sign-In Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Sign In with Google / Gmail</h3>
+        <button class="close-btn" data-close="authModal">&times;</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px;">
+        ඔබගේ Gmail ලිපිනයෙන් Sign In වී ඔබේ favorite games සහ hub updates සුරකින්න.
+      </p>
+      <form id="authForm">
+        <div class="form-group">
+          <label for="gmailInput">Gmail Address</label>
+          <input type="email" id="gmailInput" required placeholder="player@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label for="displayNameInput">Player Name</label>
+          <input type="text" id="displayNameInput" required placeholder="LavaGamer" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+          Continue with Google / Gmail
+        </button>
+      </form>
+      <p class="hint-note">
+        * සටහන: මෙය local demo sign-in වේ. සැබෑ Google OAuth / Firebase Authentication සම්බන්ධ කිරීමට
+        ඔබගේ `CLIENT_ID` හෝ Firebase config කේතය `handleAuthSubmit` තුළ යෙදිය හැක.
+      </p>
+    </div>
+  </div>
+
+  <!-- Add / Update Game or Emulator Modal -->
+  <div class="modal-backdrop" id="updateModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add / Update Hub Item</h3>
+        <button class="close-btn" data-close="updateModal">&times;</button>
+      </div>
+      <form id="updateForm">
+        <div class="form-group">
+          <label for="itemType">Item Category</label>
+          <select id="itemType">
+            <option value="GAME">Game / Store Item</option>
+            <option value="EMULATOR">PC Emulator (Android on PC)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="itemTitle">Title (Game / Store / Emulator Name)</label>
+          <input type="text" id="itemTitle" required placeholder="උදා: Lava Fire Arena හෝ LDPlayer" />
+        </div>
+        <div class="form-group">
+          <label for="itemPlatform">Platform / Store</label>
+          <select id="itemPlatform">
+            <option value="ONLINE">ONLINE (Browser Play)</option>
+            <option value="ANDROID">ANDROID (Play Store)</option>
+            <option value="IOS">IOS (App Store)</option>
+            <option value="PC">PC</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="itemUrl">Link / Download / Play URL</label>
+          <input type="url" id="itemUrl" placeholder="https://example.com" />
+        </div>
+        <div class="form-group">
+          <label for="itemDesc">Short Description</label>
+          <textarea id="itemDesc" rows="2" required placeholder="විස්තරය ඇතුළත් කරන්න..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+          Save &amp; Update Hub
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Playable Online Game Modal -->
+  <div class="modal-backdrop" id="playModal">
+    <div class="modal" style="max-width:680px;">
+      <div class="modal-header">
+        <h3 id="playModalTitle">Online Game Arena</h3>
+        <button class="close-btn" data-close="playModal">&times;</button>
+      </div>
+      <div class="game-frame-wrap">
+        <canvas id="miniArena" width="620" height="360"></canvas>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <span id="scoreText" style="font-weight:700;color:#ffb703;">Score: 0 | Controls: Mouse / Touch / Arrow Keys</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" id="restartArenaBtn">Restart</button>
+          <a class="btn btn-primary" id="externalPlayLink" href="#" target="_blank" rel="noopener noreferrer">Open Full Game</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "lava_nexus_hub_v1";
+    const USER_KEY = "lava_nexus_user_v1";
+
+    const defaultData = {
+      games: [
+        {
+          id: "g1",
+          title: "Free Fire Squad Arena (Online Web Mode)",
+          platform: "ONLINE",
+          storeLabel: "Online Instant Play",
+          url: "https://ff.garena.com/",
+          desc: "Browser එකෙන්ම ඉක්මනින් play කළ හැකි squad action style arena mode (Mobile & PC).",
+          playable: true
+        },
+        {
+          id: "g2",
+          title: "Google Play Store — Mobile Games Hub",
+          platform: "ANDROID",
+          storeLabel: "Play Store",
+          url: "https://play.google.com/store/games",
+          desc: "Android devices සහ PC emulators හරහා thousands of mobile games download කරන්න.",
+          playable: false
+        },
+        {
+          id: "g3",
+          title: "Apple App Store — iOS Games Hub",
+          platform: "IOS",
+          storeLabel: "App Store",
+          url: "https://apps.apple.com/genre/ios-games/id6014",
+          desc: "iPhone සහ iPad සඳහා official iOS games, action, racing සහ battle titles.",
+          playable: false
+        },
+        {
+          id: "g4",
+          title: "PC Desktop Action & Shooter Catalog",
+          platform: "PC",
+          storeLabel: "PC Store",
+          url: "https://store.steampowered.com/",
+          desc: "Windows PC සඳහා high-FPS competitive, survival සහ multiplayer games.",
+          playable: false
+        },
+        {
+          id: "g5",
+          title: "Lava Survivor — Instant Browser Shooter",
+          platform: "ONLINE",
+          storeLabel: "Online Playable",
+          url: "https://poki.com/",
+          desc: "කිසිදු installation එකක් නැතිව Mobile හෝ PC keyboard/mouse මඟින් කෙලින්ම play කරන්න.",
+          playable: true
+        }
+      ],
+      emulators: [
+        {
+          id: "e1",
+          title: "BlueStacks 5 (PC Android Emulator)",
+          platform: "PC",
+          storeLabel: "Android on PC",
+          url: "https://www.bluestacks.com/",
+          desc: "PC එකේ Free Fire සහ අනෙකුත් Android games high FPS සමඟ play කිරීමට ජනප්‍රිය emulator එකකි.",
+          playable: false
+        },
+        {
+          id: "e2",
+          title: "LDPlayer (Lightweight PC Emulator)",
+          platform: "PC",
+          storeLabel: "Android on PC",
+          url: "https://www.ldplayer.net/",
+          desc: "Low-to-mid range PC වල පවා Android games smooth ලෙස ක්‍රීඩා කිරීමට යොදාගත හැක.",
+          playable: false
+        },
+        {
+          id: "e3",
+          title: "NoxPlayer (PC Multi-Instance)",
+          platform: "PC",
+          storeLabel: "Android on PC",
+          url: "https://www.bignox.com/",
+          desc: "Keyboard mapping සහ gamepad support සමඟ PC මත Android apps/games ධාවනය කරන්න.",
+          playable: false
+        }
+      ]
+    };
+
+    function loadHubData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultData);
+        const parsed = JSON.parse(raw);
+        return {
+          games: Array.isArray(parsed.games) ? parsed.games : structuredClone(defaultData.games),
+          emulators: Array.isArray(parsed.emulators) ? parsed.emulators : structuredClone(defaultData.emulators)
+        };
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveHubData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(hubData));
+    }
+
+    let hubData = loadHubData();
+    let activeFilter = "ALL";
+    let searchQuery = "";
+
+    function scrollToSection(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderAll() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filteredGames = hubData.games.filter((item) => {
+        const matchesPlatform = activeFilter === "ALL" || item.platform === activeFilter;
+        const matchesQuery =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.storeLabel.toLowerCase().includes(q);
+        return matchesPlatform && matchesQuery;
+      });
+
+      const gamesGrid = document.getElementById("gamesGrid");
+      gamesGrid.innerHTML = filteredGames.length
+        ? filteredGames
+            .map(
+              (g) => `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="badges">
+                  <span class="badge">${escapeHtml(g.platform)}</span>
+                  <span class="badge store">${escapeHtml(g.storeLabel)}</span>
+                </div>
+              </div>
+              <h4>${escapeHtml(g.title)}</h4>
+              <p>${escapeHtml(g.desc)}</p>
+            </div>
+            <div class="card-footer">
+              ${
+                g.playable
+                  ? `<button class="btn btn-primary" onclick="openPlayArena('${escapeAttr(g.title)}', '${escapeAttr(g.url)}')">▶ Play Online</button>`
+                  : ""
+              }
+              <a class="btn" href="${escapeAttr(g.url)}" target="_blank" rel="noopener noreferrer">Open Store / Link</a>
+            </div>
+          </article>
+        `
+            )
+            .join("")
+        : `<p style="color:var(--text-muted);">සෙවුමට ගැළපෙන Game හෝ Store item හමු නොවීය.</p>`;
+
+      const filteredEmulators = hubData.emulators.filter((em) => {
+        return (
+          !q ||
+          em.title.toLowerCase().includes(q) ||
+          em.desc.toLowerCase().includes(q)
+        );
+      });
+
+      const emulatorsGrid = document.getElementById("emulatorsGrid");
+      emulatorsGrid.innerHTML = filteredEmulators
+        .map(
+          (em) => `
+        <article class="card">
+          <div>
+            <div class="badges">
+              <span class="badge">PC EMULATOR</span>
+              <span class="badge store">${escapeHtml(em.storeLabel)}</span>
+            </div>
+            <h4>${escapeHtml(em.title)}</h4>
+            <p>${escapeHtml(em.desc)}</p>
+          </div>
+          <div class="card-footer">
+            <a class="btn btn-primary" href="${escapeAttr(em.url)}" target="_blank" rel="noopener noreferrer">Get Emulator for PC</a>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+
+      document.getElementById("statGamesCount").textContent = hubData.games.length;
+      document.getElementById("statEmulatorsCount").textContent = hubData.emulators.length;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    // Platform Tabs
+    document.getElementById("platformTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      renderAll();
+    });
+
+    // Search
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderAll();
+    });
+
+    // Modal Open / Close
+    function openModal(id) {
+      document.getElementById(id)?.classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id)?.classList.remove("open");
+      if (id === "playModal") stopArena();
+    }
+
+    document.getElementById("openAuthBtn").addEventListener("click", () => openModal("authModal"));
+    document.getElementById("openUpdateBtn").addEventListener("click", () => openModal("updateModal"));
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+
+    // Auth Handling
+    function syncUserUI() {
+      const raw = localStorage.getItem(USER_KEY);
+      const chip = document.getElementById("userChip");
+      if (!raw) {
+        chip.style.display = "none";
+        return;
+      }
+      const user = JSON.parse(raw);
+      chip.style.display = "flex";
+      document.getElementById("userName").textContent = `${user.name} (${user.email})`;
+      document.getElementById("userAvatar").textContent = (user.name || "G")[0].toUpperCase();
+    }
+
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("gmailInput").value.trim();
+      const name = document.getElementById("displayNameInput").value.trim();
+      localStorage.setItem(USER_KEY, JSON.stringify({ email, name }));
+      syncUserUI();
+      closeModal("authModal");
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(USER_KEY);
+      syncUserUI();
+    });
+
+    // Add / Update Hub Item
+    document.getElementById("updateForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const type = document.getElementById("itemType").value;
+      const title = document.getElementById("itemTitle").value.trim();
+      const platform = document.getElementById("itemPlatform").value;
+      const url = document.getElementById("itemUrl").value.trim() || "#";
+      const desc = document.getElementById("itemDesc").value.trim();
+
+      const newItem = {
+        id: "item_" + Date.now(),
+        title,
+        platform,
+        storeLabel: platform === "ONLINE" ? "Online Playable" : `${platform} Hub`,
+        url,
+        desc,
+        playable: platform === "ONLINE"
+      };
+
+      if (type === "EMULATOR") {
+        hubData.emulators.unshift(newItem);
+      } else {
+        hubData.games.unshift(newItem);
+      }
+
+      saveHubData();
+      renderAll();
+      e.target.reset();
+      closeModal("updateModal");
+    });
+
+    // Built-in Online Playable Mini Arena (Mobile Touch + PC Keyboard/Mouse)
+    let arenaTimer = null;
+    let player = { x: 310, y: 310, w: 46, h: 16 };
+    let target = { x: 200, y: 40, r: 14, vy: 3.2 };
+    let score = 0;
+    const keys = {};
+
+    const canvas = document.getElementById("miniArena");
+    const ctx = canvas.getContext("2d");
+
+    function openPlayArena(title, url) {
+      document.getElementById("playModalTitle").textContent = title;
+      document.getElementById("externalPlayLink").href = url || "#";
+      openModal("playModal");
+      resetArena();
+    }
+
+    function resetArena() {
+      stopArena();
+      score = 0;
+      player = { x: canvas.width / 2 - 23, y: canvas.height - 34, w: 54, h: 16 };
+      spawnTarget();
+      updateScoreText();
+      arenaTimer = setInterval(loopArena, 1000 / 60);
+    }
+
+    function stopArena() {
+      if (arenaTimer) {
+        clearInterval(arenaTimer);
+        arenaTimer = null;
+      }
+    }
+
+    function spawnTarget() {
+      target = {
+        x: 30 + Math.random() * (canvas.width - 60),
+        y: 24,
+        r: 13,
+        vy: 3.1 + Math.min(4.5, score * 0.15)
+      };
+    }
+
+    function updateScoreText() {
+      document.getElementById("scoreText").textContent =
+        `Score: ${score} | Controls: Mouse / Touch / Arrow Keys`;
+    }
+
+    function loopArena() {
+      if (keys["ArrowLeft"] || keys["a"]) player.x -= 6;
+      if (keys["ArrowRight"] || keys["d"]) player.x += 6;
+      player.x = Math.max(0, Math.min(canvas.width - player.w, player.x));
+
+      target.y += target.vy;
+
+      // Catch check
+      if (
+        target.y + target.r >= player.y &&
+        target.y - target.r <= player.y + player.h &&
+        target.x >= player.x - 6 &&
+        target.x <= player.x + player.w + 6
+      ) {
+        score += 10;
+        updateScoreText();
+        spawnTarget();
+      } else if (target.y - target.r > canvas.height) {
+        score = Math.max(0, score - 5);
+        updateScoreText();
+        spawnTarget();
+      }
+
+      ctx.fillStyle = "#090303";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Lava embers
+      ctx.fillStyle = "rgba(255, 70, 0, 0.25)";
+      ctx.fillRect(0, canvas.height - 6, canvas.width, 6);
+
+      // Target orb
+      ctx.beginPath();
+      ctx.arc(target.x, target.y, target.r, 0, Math.PI * 2);
+      ctx.fillStyle = "#ff5a00";
+      ctx.fill();
+
+      // Player bar
+      ctx.fillStyle = "#ff1e2d";
+      ctx.fillRect(player.x, player.y, player.w, player.h);
+    }
+
+    window.addEventListener("keydown", (e) => { keys[e.key] = true; });
+    window.addEventListener("keyup", (e) => { keys[e.key] = false; });
+
+    canvas.addEventListener("mousemove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      player.x = (e.clientX - rect.left) * scaleX - player.w / 2;
+    });
+
+    canvas.addEventListener("touchmove", (e) => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const touch = e.touches[0];
+      player.x = (touch.clientX - rect.left) * scaleX - player.w / 2;
+    }, { passive: false });
+
+    document.getElementById("restartArenaBtn").addEventListener("click", resetArena);
+
+    syncUserUI();
+    renderAll();
+  </script>
+</body>
+</html>
