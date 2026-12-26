@@ -3,50 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>මගේ පළමු වෙබ් පිටුව</title>
+  <title>Video &amp; Chat Page</title>
   <style>
-    body {
-      font-family: sans-serif;
-      background-color: #f4f6f9;
-      color: #222;
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 24px;
+      padding: 0;
+      font-family: Arial, sans-serif;
     }
+
+    body {
+      min-height: 100vh;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      background-size: 300% 300%;
+      animation: liveBg 12s ease infinite;
+      padding: 20px;
+    }
+
+    @keyframes liveBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
     .card {
-      max-width: 600px;
-      margin: 40px auto;
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 18px;
     }
-    h1 {
-      margin-top: 0;
-      color: #1d4ed8;
+
+    h1, h2 {
+      margin-bottom: 12px;
+      font-size: 1.2rem;
     }
-    .contact-box {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid #e5e7eb;
+
+    .video-box {
+      display: grid;
+      gap: 12px;
     }
-    a {
-      color: #1d4ed8;
-      text-decoration: none;
+
+    input, button {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.95rem;
+    }
+
+    input {
+      background: #1e293b;
+      color: #ffffff;
+      width: 100%;
+    }
+
+    button {
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .chat-log {
+      height: 180px;
+      overflow-y: auto;
+      background: #0b1120;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg {
+      background: #1e293b;
+      padding: 8px 10px;
+      border-radius: 8px;
+      max-width: 80%;
+    }
+
+    .chat-row {
+      display: flex;
+      gap: 8px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>ආයුබෝවන්!</h1>
-    <p>
-      මෙය මම අත්හදා බැලීමක් ලෙස සෑදූ පළමු වෙබ් පිටුවයි. මෙහි මා ගැන කෙටි විස්තරයක් සහ මා සම්බන්ධ කරගත හැකි තොරතුරු ඇතුළත් වේ.
-    </p>
+  <div class="container">
+    <div class="card">
+      <h1>Video &amp; Chat Layout</h1>
+      <div class="video-box">
+        <label for="videoFile">Choose a local video file to preview:</label>
+        <input type="file" id="videoFile" accept="video/*" />
+        <video id="player" controls style="width: 100%; max-height: 360px; border-radius: 10px; background: #000;"></video>
+      </div>
+    </div>
 
-    <div class="contact-box">
-      <h2>සම්බන්ධ වන තොරතුරු</h2>
-      <p><strong>ඊමේල්:</strong> <a href="mailto:example@email.com">example@email.com</a></p>
-      <p><strong>දුරකථන:</strong> +94 7X XXX XXXX</p>
+    <div class="card">
+      <h2>Local Chat Preview</h2>
+      <div class="chat-log" id="chatLog"></div>
+      <div class="chat-row">
+        <input type="text" id="chatInput" placeholder="Type a message..." />
+        <button id="sendBtn" type="button">Send</button>
+      </div>
     </div>
   </div>
+
+  <script>
+    const videoFile = document.getElementById("videoFile");
+    const player = document.getElementById("player");
+    const chatLog = document.getElementById("chatLog");
+    const chatInput = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    videoFile.addEventListener("change", () => {
+      const file = videoFile.files[0];
+      if (file) {
+        player.src = URL.createObjectURL(file);
+        player.play();
+      }
+    });
+
+    function addMessage() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      const div = document.createElement("div");
+      div.className = "msg";
+      div.textContent = text;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+      chatInput.value = "";
+    }
+
+    sendBtn.addEventListener("click", addMessage);
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addMessage();
+    });
+  </script>
 </body>
 </html>
