@@ -1,152 +1,197 @@
+
 <!DOCTYPE html>
 <html lang="si">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Video &amp; Chat Page</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      color: #ffffff;
-      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-      background-size: 300% 300%;
-      animation: liveBg 12s ease infinite;
-      padding: 20px;
-    }
-
-    @keyframes liveBg {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      display: grid;
-      gap: 20px;
-    }
-
-    .card {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    h1, h2 {
-      margin-bottom: 12px;
-      font-size: 1.2rem;
-    }
-
-    .video-box {
-      display: grid;
-      gap: 12px;
-    }
-
-    input, button {
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: none;
-      font-size: 0.95rem;
-    }
-
-    input {
-      background: #1e293b;
-      color: #ffffff;
-      width: 100%;
-    }
-
-    button {
-      background: #38bdf8;
-      color: #0f172a;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .chat-log {
-      height: 180px;
-      overflow-y: auto;
-      background: #0b1120;
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .msg {
-      background: #1e293b;
-      padding: 8px 10px;
-      border-radius: 8px;
-      max-width: 80%;
-    }
-
-    .chat-row {
-      display: flex;
-      gap: 8px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIDMI PHONE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial;color:white;
+ background:linear-gradient(135deg,#080808,#25000b,#090909);
+ background-size:300% 300%;
+ animation:bg 12s infinite alternate;
+}
+@keyframes bg{to{background-position:100% 100%}}
+header{
+ padding:22px;text-align:center;
+ background:#13070b;border-bottom:1px solid #ff1744;
+}
+header h1{color:#ff244d;letter-spacing:4px}
+nav{display:flex;overflow:auto;gap:8px;padding:12px}
+button{
+ background:#a90029;color:white;border:0;
+ border-radius:10px;padding:12px;cursor:pointer;
+}
+nav button{flex:1;min-width:95px}
+main{padding:15px;max-width:750px;margin:auto}
+section{
+ background:#180d12;padding:18px;
+ margin:15px 0;border:1px solid #54202e;
+ border-radius:15px;
+}
+h2{color:#ff4163}
+input,textarea{
+ width:100%;padding:12px;margin:8px 0;
+ background:#090909;color:white;
+ border:1px solid #663040;border-radius:9px;
+}
+.uploads img,.uploads video{
+ width:100%;max-height:260px;object-fit:contain;
+ margin-top:10px;border-radius:10px;
+ background:#050505;
+}
+.item{
+ padding:12px;background:#28131c;
+ border-radius:9px;margin:8px 0;
+}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <h1>Video &amp; Chat Layout</h1>
-      <div class="video-box">
-        <label for="videoFile">Choose a local video file to preview:</label>
-        <input type="file" id="videoFile" accept="video/*" />
-        <video id="player" controls style="width: 100%; max-height: 360px; border-radius: 10px; background: #000;"></video>
-      </div>
-    </div>
 
-    <div class="card">
-      <h2>Local Chat Preview</h2>
-      <div class="chat-log" id="chatLog"></div>
-      <div class="chat-row">
-        <input type="text" id="chatInput" placeholder="Type a message..." />
-        <button id="sendBtn" type="button">Send</button>
-      </div>
-    </div>
-  </div>
+<header>
+ <h1>RIDMI PHONE</h1>
+ <p>Your Private Digital World ❤️</p>
+</header>
 
-  <script>
-    const videoFile = document.getElementById("videoFile");
-    const player = document.getElementById("player");
-    const chatLog = document.getElementById("chatLog");
-    const chatInput = document.getElementById("chatInput");
-    const sendBtn = document.getElementById("sendBtn");
+<nav>
+ <button onclick="show('home')">Home</button>
+ <button onclick="show('media')">Photos</button>
+ <button onclick="show('folders')">Folders</button>
+ <button onclick="show('friends')">Friends</button>
+ <button onclick="show('chat')">Messages</button>
+ <button onclick="show('location')">Location</button>
+</nav>
 
-    videoFile.addEventListener("change", () => {
-      const file = videoFile.files[0];
-      if (file) {
-        player.src = URL.createObjectURL(file);
-        player.play();
-      }
-    });
+<main>
 
-    function addMessage() {
-      const text = chatInput.value.trim();
-      if (!text) return;
-      const div = document.createElement("div");
-      div.className = "msg";
-      div.textContent = text;
-      chatLog.appendChild(div);
-      chatLog.scrollTop = chatLog.scrollHeight;
-      chatInput.value = "";
-    }
+<section id="home">
+ <h2>Welcome to RIDMI PHONE</h2>
+ <p>Share your memories with friends.</p>
+ <p>❤️ Photos | 🎬 Videos | 💬 Chat</p>
+ <button onclick="show('media')">Upload Media</button>
+</section>
 
-    sendBtn.addEventListener("click", addMessage);
-    chatInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") addMessage();
-    });
-  </script>
+<section id="media" class="hidden">
+ <h2>My Photos & Videos</h2>
+ <p>Select the photos and videos you want to upload.</p>
+ <input type="file" id="files"
+ accept="image/*,video/*" multiple
+ onchange="uploadFiles()">
+ <div class="uploads" id="gallery"></div>
+</section>
+
+<section id="folders" class="hidden">
+ <h2>Private Folders 🔒</h2>
+ <input id="folderName" placeholder="Folder Name">
+ <button onclick="createFolder()">Create Folder</button>
+ <div id="folderList"></div>
+ <p>Demo එකේ Folders මෙම Browser එකේ පමණක් පවතී.</p>
+</section>
+
+<section id="friends" class="hidden">
+ <h2>Find Friends</h2>
+ <input id="friendName" placeholder="Friend Name">
+ <input id="friendEmail" type="email"
+ placeholder="Friend Gmail">
+ <button onclick="addFriend()">Add Friend</button>
+ <div id="friendList"></div>
+</section>
+
+<section id="chat" class="hidden">
+ <h2>Messages 💬</h2>
+ <p>මෙය Demo Chat එකකි.</p>
+ <div id="messages"></div>
+ <textarea id="message" placeholder="Type a message..."></textarea>
+ <button onclick="sendMessage()">Send Message</button>
+</section>
+
+<section id="location" class="hidden">
+ <h2>Share My Location 📍</h2>
+ <p>ඔයාගේ කැමැත්තෙන් පමණක් Location Share කරන්න.</p>
+ <button onclick="shareLocation()">Share Location</button>
+ <div id="locationResult"></div>
+</section>
+
+<section id="login">
+ <h2>Google Account</h2>
+ <p>Google Login එක සම්බන්ධ කිරීමට Firebase Authentication අවශ්‍යයි.</p>
+ <button onclick="alert('Google OAuth සහ Firebase සකස් කළ පසු Login කළ හැකිය.')">
+ Continue with Google
+ </button>
+</section>
+
+</main>
+
+<footer>© 2026 RIDMI PHONE | Private Digital World</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('main section').forEach(s=>{
+  s.classList.add('hidden');
+ });
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function uploadFiles(){
+ const files=document.getElementById('files').files;
+ const gallery=document.getElementById('gallery');
+
+ [...files].forEach(file=>{
+  const url=URL.createObjectURL(file);
+  const el=document.createElement(
+   file.type.startsWith('video/')?'video':'img'
+  );
+  el.src=url;
+  if(el.tagName==='VIDEO')el.controls=true;
+  gallery.appendChild(el);
+ });
+}
+
+function createFolder(){
+ const name=document.getElementById('folderName').value.trim();
+ if(!name)return;
+ const div=document.createElement('div');
+ div.className='item';
+ div.textContent='🔒 '+name;
+ document.getElementById('folderList').appendChild(div);
+ document.getElementById('folderName').value='';
+}
+
+function addFriend(){
+ const name=document.getElementById('friendName').value.trim();
+ const email=document.getElementById('friendEmail').value.trim();
+ if(!name||!email)return alert('Name සහ Gmail ඇතුළත් කරන්න');
+ const div=document.createElement('div');
+ div.className='item';
+ div.textContent='👤 '+name+' - '+email;
+ document.getElementById('friendList').appendChild(div);
+}
+
+function sendMessage(){
+ const input=document.getElementById('message');
+ if(!input.value.trim())return;
+ const div=document.createElement('div');
+ div.className='item';
+ div.textContent='You: '+input.value;
+ document.getElementById('messages').appendChild(div);
+ input.value='';
+}
+
+function shareLocation(){
+ if(!navigator.geolocation)
+  return alert('Location පහසුකම නැත');
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const lat=pos.coords.latitude;
+  const lon=pos.coords.longitude;
+  document.getElementById('locationResult').innerHTML=
+   '<a style="color:#ff5269" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+
+   lat+','+lon+'">Open My Location in Google Maps</a>';
+ },()=>alert('Location permission ලබාදෙන්න'));
+}
+</script>
 </body>
 </html>
