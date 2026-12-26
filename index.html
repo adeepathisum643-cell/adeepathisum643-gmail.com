@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LAVA NEXUS — Mobile & PC Game Hub</title>
+  <title>KIMI LAVA STORE — Mobile &amp; PC Gaming Store</title>
   <style>
     :root {
-      --bg-dark: #090404;
-      --bg-card: rgba(20, 8, 8, 0.86);
-      --bg-card-hover: rgba(36, 11, 11, 0.95);
-      --red-primary: #ff1e2d;
-      --red-glow: rgba(255, 30, 45, 0.45);
-      --lava-orange: #ff5a00;
-      --gold-accent: #ffb703;
-      --text-main: #fff5f5;
-      --text-muted: #c9a7a7;
-      --border-red: rgba(255, 50, 50, 0.28);
+      --bg-black: #070303;
+      --card-bg: rgba(24, 7, 7, 0.88);
+      --card-hover: rgba(42, 10, 10, 0.96);
+      --red-main: #ff1b2d;
+      --red-glow: rgba(255, 27, 45, 0.45);
+      --lava-orange: #ff5e00;
+      --lava-gold: #ffb703;
+      --text-light: #fff5f5;
+      --text-dim: #cbb0b0;
+      --border-fire: rgba(255, 55, 55, 0.3);
       --radius: 16px;
     }
 
@@ -28,74 +28,74 @@
 
     body {
       min-height: 100vh;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--bg-black);
+      color: var(--text-light);
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Animated Lava Wallpaper Background */
-    .lava-wallpaper {
+    /* Animated Lava Wallpaper */
+    .lava-bg {
       position: fixed;
       inset: 0;
       z-index: -2;
       background:
-        radial-gradient(circle at 18% 22%, rgba(255, 60, 0, 0.34), transparent 36%),
-        radial-gradient(circle at 82% 28%, rgba(255, 18, 45, 0.30), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(255, 115, 0, 0.28), transparent 45%),
-        linear-gradient(160deg, #070303 0%, #170505 45%, #090303 100%);
-      animation: lavaPulse 9s ease-in-out infinite alternate;
+        radial-gradient(circle at 16% 22%, rgba(255, 65, 0, 0.36), transparent 38%),
+        radial-gradient(circle at 84% 26%, rgba(255, 20, 45, 0.34), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(255, 125, 0, 0.28), transparent 48%),
+        linear-gradient(155deg, #060202 0%, #190505 48%, #080303 100%);
+      animation: lavaPulse 10s ease-in-out infinite alternate;
     }
 
-    .lava-cracks {
+    .lava-veins {
       position: fixed;
       inset: 0;
       z-index: -1;
-      opacity: 0.22;
+      opacity: 0.24;
       background-image:
         repeating-linear-gradient(
-          115deg,
+          118deg,
           transparent 0px,
-          transparent 46px,
-          rgba(255, 72, 0, 0.35) 47px,
-          rgba(255, 20, 40, 0.55) 49px,
-          transparent 51px
+          transparent 44px,
+          rgba(255, 80, 0, 0.38) 45px,
+          rgba(255, 25, 45, 0.58) 47px,
+          transparent 49px
         ),
         repeating-linear-gradient(
-          65deg,
+          62deg,
           transparent 0px,
-          transparent 62px,
-          rgba(255, 130, 0, 0.22) 63px,
-          transparent 65px
+          transparent 58px,
+          rgba(255, 145, 0, 0.24) 59px,
+          transparent 61px
         );
       filter: blur(0.6px);
-      animation: crackShift 14s linear infinite;
+      animation: veinDrift 15s linear infinite;
     }
 
     @keyframes lavaPulse {
       0% { transform: scale(1); filter: hue-rotate(0deg); }
-      100% { transform: scale(1.04); filter: hue-rotate(10deg); }
+      100% { transform: scale(1.04); filter: hue-rotate(12deg); }
     }
 
-    @keyframes crackShift {
+    @keyframes veinDrift {
       0% { background-position: 0 0, 0 0; }
-      100% { background-position: 180px 90px, -140px 120px; }
+      100% { background-position: 190px 95px, -150px 125px; }
     }
 
-    /* Header & Auth Bar */
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(10, 3, 3, 0.85);
-      border-bottom: 1px solid var(--border-red);
-      padding: 14px 24px;
+      background: rgba(9, 3, 3, 0.88);
+      border-bottom: 1px solid var(--border-fire);
+      padding: 14px 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand {
@@ -104,113 +104,122 @@
       gap: 12px;
     }
 
-    .brand-logo {
+    .brand-icon {
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #ff1e2d, #ff6a00);
+      background: linear-gradient(135deg, var(--red-main), var(--lava-orange));
       display: grid;
       place-items: center;
+      font-size: 1.3rem;
       font-weight: 900;
-      font-size: 1.25rem;
-      color: #fff;
-      box-shadow: 0 0 20px var(--red-glow);
+      box-shadow: 0 0 22px var(--red-glow);
     }
 
     .brand h1 {
-      font-size: 1.25rem;
-      letter-spacing: 1px;
+      font-size: 1.18rem;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
     }
 
     .brand h1 span {
-      color: var(--red-primary);
+      color: var(--red-main);
     }
 
     .brand p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      font-size: 0.75rem;
+      color: var(--text-dim);
     }
 
-    .header-actions {
+    .header-controls {
       display: flex;
-      align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    select.lang-select {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-fire);
+      background: #140505;
+      color: var(--text-light);
+      font-size: 0.84rem;
+      cursor: pointer;
     }
 
     .btn {
-      border: 1px solid var(--border-red);
-      background: rgba(28, 8, 8, 0.9);
-      color: var(--text-main);
-      padding: 9px 15px;
+      border: 1px solid var(--border-fire);
+      background: rgba(28, 7, 7, 0.92);
+      color: var(--text-light);
+      padding: 9px 13px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      transition: 0.2s ease;
     }
 
     .btn:hover {
-      border-color: var(--red-primary);
+      border-color: var(--red-main);
       box-shadow: 0 0 14px var(--red-glow);
       transform: translateY(-1px);
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #d90429, #ff4500);
+    .btn-fire {
+      background: linear-gradient(135deg, #d90429, #ff5400);
       border: none;
       color: #fff;
     }
 
     .btn-google {
-      background: #140808;
-      border: 1px solid rgba(255, 90, 90, 0.45);
+      background: #150707;
+      border: 1px solid rgba(255, 95, 95, 0.45);
     }
 
-    .user-chip {
+    .user-badge {
       display: none;
       align-items: center;
-      gap: 10px;
-      background: rgba(255, 30, 45, 0.14);
-      border: 1px solid var(--red-primary);
+      gap: 8px;
+      background: rgba(255, 27, 45, 0.16);
+      border: 1px solid var(--red-main);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
-    .user-avatar {
-      width: 28px;
-      height: 28px;
+    .user-dot {
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #ff1e2d, #ffb703);
-      color: #090404;
+      background: linear-gradient(135deg, var(--red-main), var(--lava-gold));
+      color: #070303;
       font-weight: 800;
       display: grid;
       place-items: center;
     }
 
-    /* Main Container */
+    /* Main */
     main {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
-      padding: 28px 22px 70px;
+      padding: 26px 20px 72px;
     }
 
-    /* Hero Banner */
     .hero {
-      border: 1px solid var(--border-red);
+      border: 1px solid var(--border-fire);
       border-radius: 22px;
-      padding: 28px;
-      background: linear-gradient(125deg, rgba(25, 6, 6, 0.9), rgba(12, 4, 4, 0.82));
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(255, 30, 45, 0.12);
-      margin-bottom: 28px;
+      padding: 26px;
+      background: linear-gradient(125deg, rgba(26, 6, 6, 0.92), rgba(11, 3, 3, 0.84));
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), inset 0 0 28px rgba(255, 27, 45, 0.12);
+      margin-bottom: 24px;
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 24px;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
       align-items: center;
     }
 
@@ -220,47 +229,47 @@
       }
     }
 
-    .hero-tag {
+    .tag {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: #ff7b00;
-      background: rgba(255, 90, 0, 0.15);
-      border: 1px solid rgba(255, 110, 0, 0.35);
+      letter-spacing: 1px;
+      color: #ff851b;
+      background: rgba(255, 94, 0, 0.16);
+      border: 1px solid rgba(255, 115, 0, 0.35);
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .hero h2 {
-      font-size: clamp(1.6rem, 3.2vw, 2.5rem);
-      line-height: 1.18;
-      margin-bottom: 12px;
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
     }
 
     .hero h2 span {
-      color: var(--red-primary);
-      text-shadow: 0 0 18px var(--red-glow);
+      color: var(--red-main);
+      text-shadow: 0 0 16px var(--red-glow);
     }
 
     .hero p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
+      color: var(--text-dim);
+      font-size: 0.94rem;
       line-height: 1.55;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .hero-stats {
+    .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
     .stat-box {
-      background: rgba(14, 4, 4, 0.85);
-      border: 1px solid var(--border-red);
+      background: rgba(12, 4, 4, 0.88);
+      border: 1px solid var(--border-fire);
       border-radius: 14px;
       padding: 14px;
       text-align: center;
@@ -268,23 +277,22 @@
 
     .stat-box strong {
       display: block;
-      font-size: 1.35rem;
-      color: var(--red-primary);
+      font-size: 1.3rem;
+      color: var(--red-main);
     }
 
     .stat-box span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      font-size: 0.76rem;
+      color: var(--text-dim);
     }
 
-    /* Controls Bar */
-    .controls {
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .tabs {
@@ -294,12 +302,12 @@
     }
 
     .tab-btn {
-      background: rgba(20, 7, 7, 0.85);
-      border: 1px solid var(--border-red);
-      color: var(--text-muted);
-      padding: 9px 16px;
-      border-radius: 12px;
-      font-size: 0.88rem;
+      background: rgba(20, 6, 6, 0.88);
+      border: 1px solid var(--border-fire);
+      color: var(--text-dim);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
@@ -308,144 +316,152 @@
     .tab-btn.active,
     .tab-btn:hover {
       color: #fff;
-      background: linear-gradient(135deg, rgba(217, 4, 41, 0.85), rgba(255, 90, 0, 0.75));
-      border-color: #ff4d4d;
-      box-shadow: 0 0 16px var(--red-glow);
+      background: linear-gradient(135deg, rgba(217, 4, 41, 0.88), rgba(255, 94, 0, 0.78));
+      border-color: #ff5252;
+      box-shadow: 0 0 14px var(--red-glow);
     }
 
     .search-box {
       flex: 1;
       min-width: 220px;
       max-width: 340px;
-      position: relative;
     }
 
     .search-box input {
       width: 100%;
       padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-red);
-      background: rgba(16, 5, 5, 0.92);
-      color: var(--text-main);
-      font-size: 0.9rem;
+      border-radius: 11px;
+      border: 1px solid var(--border-fire);
+      background: rgba(15, 4, 4, 0.92);
+      color: var(--text-light);
+      font-size: 0.88rem;
       outline: none;
     }
 
-    .search-box input:focus {
-      border-color: var(--red-primary);
-      box-shadow: 0 0 12px var(--red-glow);
-    }
-
-    /* Section Headings */
-    .section-title {
+    .sec-title {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      margin: 30px 0 16px;
+      gap: 8px;
+      margin: 26px 0 14px;
       padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-red);
+      border-bottom: 1px solid var(--border-fire);
     }
 
-    .section-title h3 {
-      font-size: 1.25rem;
+    .sec-title h3 {
+      font-size: 1.18rem;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .section-title h3::before {
+    .sec-title h3::before {
       content: "";
       width: 5px;
       height: 20px;
       border-radius: 4px;
-      background: linear-gradient(180deg, #ff1e2d, #ff7b00);
+      background: linear-gradient(180deg, var(--red-main), var(--lava-orange));
     }
 
-    /* Grids & Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+      gap: 16px;
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-red);
+      background: var(--card-bg);
+      border: 1px solid var(--border-fire);
       border-radius: var(--radius);
       padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .card:hover {
       transform: translateY(-4px);
-      background: var(--bg-card-hover);
-      border-color: var(--red-primary);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 30, 45, 0.25);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      background: var(--card-hover);
+      border-color: var(--red-main);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 27, 45, 0.24);
     }
 
     .badges {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      margin-bottom: 8px;
     }
 
     .badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
       text-transform: uppercase;
-      background: rgba(255, 30, 45, 0.18);
-      color: #ff858d;
-      border: 1px solid rgba(255, 50, 50, 0.3);
+      background: rgba(255, 27, 45, 0.18);
+      color: #ff8a92;
+      border: 1px solid rgba(255, 55, 55, 0.3);
     }
 
-    .badge.store {
-      background: rgba(255, 140, 0, 0.16);
-      color: #ffb35c;
-      border-color: rgba(255, 140, 0, 0.35);
+    .badge.price {
+      background: rgba(255, 183, 3, 0.16);
+      color: var(--lava-gold);
+      border-color: rgba(255, 183, 3, 0.38);
     }
 
     .card h4 {
-      font-size: 1.08rem;
-      margin-top: 6px;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
     }
 
     .card p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
+      font-size: 0.85rem;
+      color: var(--text-dim);
       line-height: 1.45;
     }
 
-    .card-footer {
+    .card-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .card-footer .btn {
+    .card-actions .btn {
       flex: 1;
       justify-content: center;
-      padding: 8px 12px;
-      font-size: 0.83rem;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+    }
+
+    .inbox-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .msg-item {
+      background: rgba(18, 5, 5, 0.9);
+      border: 1px solid var(--border-fire);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+
+    .msg-item small {
+      color: var(--lava-gold);
+      display: block;
+      margin-bottom: 4px;
     }
 
     /* Modals */
-    .modal-backdrop {
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(6px);
       display: none;
       place-items: center;
@@ -453,679 +469,856 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
+    .modal-bg.show {
       display: grid;
     }
 
-    .modal {
+    .modal-box {
       width: 100%;
       max-width: 520px;
-      background: #120505;
-      border: 1px solid var(--red-primary);
+      background: #120404;
+      border: 1px solid var(--red-main);
       border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 0 40px var(--red-glow);
+      padding: 22px;
+      box-shadow: 0 0 36px var(--red-glow);
       max-height: 90vh;
       overflow-y: auto;
     }
 
-    .modal-header {
+    .modal-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .close-btn {
+    .x-btn {
       background: none;
       border: none;
-      color: var(--text-muted);
+      color: var(--text-dim);
       font-size: 1.4rem;
       cursor: pointer;
     }
 
-    .close-btn:hover {
+    .x-btn:hover {
       color: #fff;
     }
 
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-red);
-      background: #090303;
-      color: var(--text-main);
-      font-size: 0.9rem;
-    }
-
-    /* Playable Game Player Modal */
-    .game-frame-wrap {
-      width: 100%;
-      height: 360px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border-red);
-      background: #060202;
-      position: relative;
+    .field {
       margin-bottom: 12px;
     }
 
-    canvas#miniArena {
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-fire);
+      background: #080202;
+      color: var(--text-light);
+      font-size: 0.88rem;
+    }
+
+    .arena-box {
+      width: 100%;
+      height: 320px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-fire);
+      background: #060202;
+      margin-bottom: 12px;
+    }
+
+    canvas#arenaCanvas {
       width: 100%;
       height: 100%;
       display: block;
     }
 
-    .hint-note {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 10px;
+    .note {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      margin-top: 8px;
       line-height: 1.45;
     }
   </style>
 </head>
 <body>
-  <div class="lava-wallpaper"></div>
-  <div class="lava-cracks"></div>
+  <div class="lava-bg"></div>
+  <div class="lava-veins"></div>
 
   <header>
     <div class="brand">
-      <div class="brand-logo">🔥</div>
+      <div class="brand-icon">🔥</div>
       <div>
-        <h1>Lava <span>Nexus</span> Hub</h1>
-        <p>Mobile (Android / iOS) &amp; PC Gaming • Play Store • App Store • Emulators</p>
+        <h1>Kimi <span>Lava</span> Store</h1>
+        <p id="subTitleText">Mobile &amp; PC Games • Google Sign-In • Paid &amp; Free</p>
       </div>
     </div>
 
-    <div class="header-actions">
-      <div id="userChip" class="user-chip">
-        <div id="userAvatar" class="user-avatar">G</div>
-        <span id="userName">Gamer</span>
-        <button class="btn" id="logoutBtn" style="padding:4px 10px;font-size:0.75rem;">Logout</button>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="si">සිංහල (Sinhala)</option>
+        <option value="en">English</option>
+        <option value="ta">தமிழ் (Tamil)</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="ja">日本語</option>
+        <option value="ar">العربية</option>
+      </select>
+
+      <div id="userBadge" class="user-badge">
+        <div id="userDot" class="user-dot">G</div>
+        <span id="userLabel">Google User</span>
+        <button class="btn" id="logoutBtn" style="padding:4px 9px;font-size:0.74rem;">Logout</button>
       </div>
-      <button class="btn btn-google" id="openAuthBtn">
-        <span>G</span> Sign in with Google / Gmail
-      </button>
-      <button class="btn btn-primary" id="openUpdateBtn">
-        + Add / Update Hub
-      </button>
+
+      <button class="btn btn-google" id="openGoogleBtn">G Sign in with Google</button>
+      <button class="btn" id="openMsgBtn">✉ Message Owner</button>
+      <button class="btn btn-fire" id="openAddBtn">+ Add Game / App</button>
     </div>
   </header>
 
   <main>
     <section class="hero">
       <div>
-        <span class="hero-tag">Red &amp; Black Lava Edition</span>
-        <h2>ඕනෑම කෙනෙකුට <span>Mobile &amp; PC</span> Games එකම තැනකින්</h2>
-        <p>
-          Android, iOS සහ PC සඳහා Games සොයන්න, Online Games ක්‍රීඩා කරන්න, Play Store / App Store
-          සහ PC catalog පිරික්සන්න. PC පරිශීලකයන්ට Android games play කිරීමට අවශ්‍ය ඕනෑම වෙලාවක
-          <strong>PC Emulators</strong> ලබාගෙන Hub එක නිරන්තරයෙන් <strong>Update</strong> කරන්න.
+        <span class="tag">Red &amp; Black Lava Edition</span>
+        <h2 id="heroTitle">නවතම <span>Mobile &amp; PC Games</span> එකම Gaming Store එකකින්</h2>
+        <p id="heroDesc">
+          Free Fire, GTA V ඇතුළු Mobile සහ PC games සොයන්න, Play කරන්න, Paid apps/games සඳහා ගෙවීම්
+          සිදු කරන්න, Google ගිණුමෙන් පමණක් Sign In වී games එකතු කරන්න.
         </p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="scrollToSection('gamesSection')">▶ Play &amp; Browse Games</button>
-          <button class="btn" onclick="scrollToSection('emulatorSection')">💻 PC Android Emulators</button>
+          <button class="btn btn-fire" id="heroPlayBtn" onclick="scrollToEl('storeSec')">▶ Browse &amp; Play Games</button>
+          <button class="btn" id="heroMsgBtn" onclick="openBox('msgModal')">✉ Send Private Message</button>
         </div>
       </div>
 
-      <div class="hero-stats">
+      <div class="stats">
         <div class="stat-box">
-          <strong id="statGamesCount">0</strong>
-          <span>Games &amp; Stores</span>
+          <strong id="countGames">0</strong>
+          <span id="lblGames">Total Games</span>
         </div>
         <div class="stat-box">
-          <strong id="statEmulatorsCount">0</strong>
-          <span>PC Emulators</span>
+          <strong id="countPaid">0</strong>
+          <span id="lblPaid">Paid Apps</span>
         </div>
         <div class="stat-box">
-          <strong>24/7</strong>
-          <span>Live Hub Update</span>
+          <strong id="countMsgs">0</strong>
+          <span id="lblMsgs">Messages</span>
         </div>
       </div>
     </section>
 
-    <div class="controls">
-      <div class="tabs" id="platformTabs">
+    <div class="toolbar">
+      <div class="tabs" id="filterTabs">
         <button class="tab-btn active" data-filter="ALL">All</button>
-        <button class="tab-btn" data-filter="ONLINE">Online Playable</button>
-        <button class="tab-btn" data-filter="ANDROID">Android (Play Store)</button>
-        <button class="tab-btn" data-filter="IOS">iOS (App Store)</button>
-        <button class="tab-btn" data-filter="PC">PC Games</button>
+        <button class="tab-btn" data-filter="FREE">Free / Playable</button>
+        <button class="tab-btn" data-filter="PAID">Paid Apps</button>
+        <button class="tab-btn" data-filter="MOBILE">Mobile</button>
+        <button class="tab-btn" data-filter="PC">PC</button>
       </div>
 
       <div class="search-box">
-        <input type="search" id="searchInput" placeholder="Game, Store හෝ Emulator සොයන්න..." />
+        <input type="search" id="searchInput" placeholder="Free Fire, GTA V හෝ Game සොයන්න..." />
       </div>
     </div>
 
-    <!-- Games & Stores Section -->
-    <section id="gamesSection">
-      <div class="section-title">
-        <h3>Games &amp; Store Catalog (Online • Play Store • App Store • PC)</h3>
-        <span style="font-size:0.82rem;color:var(--text-muted);">ඕනෑම කෙනෙකුට Play / Open කළ හැක</span>
+    <section id="storeSec">
+      <div class="sec-title">
+        <h3 id="secGamesTitle">Latest Games &amp; Paid Apps</h3>
+        <span style="font-size:0.8rem;color:var(--text-dim);">Mobile &amp; PC</span>
       </div>
       <div class="grid" id="gamesGrid"></div>
     </section>
 
-    <!-- PC Emulators for Android Games Section -->
-    <section id="emulatorSection">
-      <div class="section-title">
-        <h3>PC Emulators — Android Games on PC</h3>
-        <span style="font-size:0.82rem;color:var(--text-muted);">PC එකේ Android games ගහන්න අවශ්‍ය වෙලාවට ගන්න</span>
+    <section id="inboxSec">
+      <div class="sec-title">
+        <h3 id="secInboxTitle">Private Messages (Signed-In Users)</h3>
+        <span style="font-size:0.8rem;color:var(--text-dim);">Local Inbox</span>
       </div>
-      <div class="grid" id="emulatorsGrid"></div>
+      <div class="inbox-list" id="inboxList"></div>
     </section>
   </main>
 
-  <!-- Google / Gmail Sign-In Modal -->
-  <div class="modal-backdrop" id="authModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>Sign In with Google / Gmail</h3>
-        <button class="close-btn" data-close="authModal">&times;</button>
+  <!-- Google Sign-In Only Modal -->
+  <div class="modal-bg" id="googleModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>Sign in with Google</h3>
+        <button class="x-btn" data-close="googleModal">&times;</button>
       </div>
-      <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px;">
-        ඔබගේ Gmail ලිපිනයෙන් Sign In වී ඔබේ favorite games සහ hub updates සුරකින්න.
+      <p style="font-size:0.84rem;color:var(--text-dim);margin-bottom:12px;">
+        Google / Gmail ගිණුමකින් පමණක් Sign In වන්න (games එකතු කිරීමට සහ message යැවීමට).
       </p>
-      <form id="authForm">
-        <div class="form-group">
-          <label for="gmailInput">Gmail Address</label>
-          <input type="email" id="gmailInput" required placeholder="player@gmail.com" />
+      <form id="googleForm">
+        <div class="field">
+          <label for="googleEmail">Google Gmail Address (@gmail.com)</label>
+          <input type="email" id="googleEmail" required pattern=".+@gmail\.com$" placeholder="yourname@gmail.com" />
         </div>
-        <div class="form-group">
-          <label for="displayNameInput">Player Name</label>
-          <input type="text" id="displayNameInput" required placeholder="LavaGamer" />
+        <div class="field">
+          <label for="googleName">Display Name</label>
+          <input type="text" id="googleName" required placeholder="Gamer Name" />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
-          Continue with Google / Gmail
+        <button type="submit" class="btn btn-fire" style="width:100%;justify-content:center;">
+          Sign in with Google
         </button>
       </form>
-      <p class="hint-note">
-        * සටහන: මෙය local demo sign-in වේ. සැබෑ Google OAuth / Firebase Authentication සම්බන්ධ කිරීමට
-        ඔබගේ `CLIENT_ID` හෝ Firebase config කේතය `handleAuthSubmit` තුළ යෙදිය හැක.
+      <p class="note">
+        * සටහන: මෙය @gmail.com පරීක්ෂා කරන local demo login එකකි. Live site එකක සැබෑ Google login සඳහා Google Identity Services / Firebase Auth සම්බන්ධ කළ හැක.
       </p>
     </div>
   </div>
 
-  <!-- Add / Update Game or Emulator Modal -->
-  <div class="modal-backdrop" id="updateModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>Add / Update Hub Item</h3>
-        <button class="close-btn" data-close="updateModal">&times;</button>
+  <!-- Add Game / App Modal (Google Signed-In Required) -->
+  <div class="modal-bg" id="addModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>Add New Game / App</h3>
+        <button class="x-btn" data-close="addModal">&times;</button>
       </div>
-      <form id="updateForm">
-        <div class="form-group">
-          <label for="itemType">Item Category</label>
-          <select id="itemType">
-            <option value="GAME">Game / Store Item</option>
-            <option value="EMULATOR">PC Emulator (Android on PC)</option>
-          </select>
+      <form id="addGameForm">
+        <div class="field">
+          <label for="gTitle">Game / App Name</label>
+          <input type="text" id="gTitle" required placeholder="උදා: Free Fire / GTA V" />
         </div>
-        <div class="form-group">
-          <label for="itemTitle">Title (Game / Store / Emulator Name)</label>
-          <input type="text" id="itemTitle" required placeholder="උදා: Lava Fire Arena හෝ LDPlayer" />
-        </div>
-        <div class="form-group">
-          <label for="itemPlatform">Platform / Store</label>
-          <select id="itemPlatform">
-            <option value="ONLINE">ONLINE (Browser Play)</option>
-            <option value="ANDROID">ANDROID (Play Store)</option>
-            <option value="IOS">IOS (App Store)</option>
+        <div class="field">
+          <label for="gPlatform">Platform</label>
+          <select id="gPlatform">
+            <option value="MOBILE">MOBILE</option>
             <option value="PC">PC</option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="itemUrl">Link / Download / Play URL</label>
-          <input type="url" id="itemUrl" placeholder="https://example.com" />
+        <div class="field">
+          <label for="gType">Access Type</label>
+          <select id="gType">
+            <option value="FREE">FREE / PLAYABLE</option>
+            <option value="PAID">PAID APP (Money Required)</option>
+          </select>
         </div>
-        <div class="form-group">
-          <label for="itemDesc">Short Description</label>
-          <textarea id="itemDesc" rows="2" required placeholder="විස්තරය ඇතුළත් කරන්න..."></textarea>
+        <div class="field">
+          <label for="gPrice">Price (USD) — Paid නම් මිල දමන්න</label>
+          <input type="number" id="gPrice" min="0" step="0.01" value="0" />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
-          Save &amp; Update Hub
+        <div class="field">
+          <label for="gUrl">Game / Download URL</label>
+          <input type="url" id="gUrl" placeholder="https://example.com" />
+        </div>
+        <div class="field">
+          <label for="gDesc">Description</label>
+          <textarea id="gDesc" rows="2" required placeholder="විස්තරය..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-fire" style="width:100%;justify-content:center;">
+          Publish to Store
         </button>
       </form>
     </div>
   </div>
 
-  <!-- Playable Online Game Modal -->
-  <div class="modal-backdrop" id="playModal">
-    <div class="modal" style="max-width:680px;">
-      <div class="modal-header">
-        <h3 id="playModalTitle">Online Game Arena</h3>
-        <button class="close-btn" data-close="playModal">&times;</button>
+  <!-- Paid App Payment Modal -->
+  <div class="modal-bg" id="payModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="payTitle">Pay for App / Game</h3>
+        <button class="x-btn" data-close="payModal">&times;</button>
       </div>
-      <div class="game-frame-wrap">
-        <canvas id="miniArena" width="620" height="360"></canvas>
+      <p id="paySummary" style="font-size:0.9rem;color:var(--lava-gold);margin-bottom:14px;"></p>
+      <form id="payForm">
+        <div class="field">
+          <label for="payerEmail">Your Email</label>
+          <input type="email" id="payerEmail" required placeholder="buyer@gmail.com" />
+        </div>
+        <div class="field">
+          <label for="cardRef">Payment Method / Reference (Demo)</label>
+          <input type="text" id="cardRef" required placeholder="Card / Wallet Demo Ref" />
+        </div>
+        <button type="submit" class="btn btn-fire" style="width:100%;justify-content:center;">
+          Confirm Payment
+        </button>
+      </form>
+      <p class="note">
+        * සටහන: මෙය demo payment flow එකකි. සැබෑ මුදල් ගෙවීම් සඳහා Stripe, PayPal හෝ බලයලත් payment gateway එකක් සම්බන්ධ කළ යුතුය.
+      </p>
+    </div>
+  </div>
+
+  <!-- Private Message Modal -->
+  <div class="modal-bg" id="msgModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>Send Message to Store Owner</h3>
+        <button class="x-btn" data-close="msgModal">&times;</button>
+      </div>
+      <form id="msgForm">
+        <div class="field">
+          <label for="msgText">Your Message</label>
+          <textarea id="msgText" rows="3" required placeholder="ඔබේ පණිවිඩය ලියන්න..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-fire" style="width:100%;justify-content:center;">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Playable Game Modal -->
+  <div class="modal-bg" id="playModal">
+    <div class="modal-box" style="max-width:650px;">
+      <div class="modal-top">
+        <h3 id="playTitle">Game Arena</h3>
+        <button class="x-btn" data-close="playModal">&times;</button>
+      </div>
+      <div class="arena-box">
+        <canvas id="arenaCanvas" width="590" height="320"></canvas>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <span id="scoreText" style="font-weight:700;color:#ffb703;">Score: 0 | Controls: Mouse / Touch / Arrow Keys</span>
+        <span id="playScore" style="font-weight:700;color:var(--lava-gold);">Score: 0 | Mouse / Touch / Arrows</span>
         <div style="display:flex;gap:8px;">
-          <button class="btn" id="restartArenaBtn">Restart</button>
-          <a class="btn btn-primary" id="externalPlayLink" href="#" target="_blank" rel="noopener noreferrer">Open Full Game</a>
+          <button class="btn" id="restartBtn">Restart</button>
+          <a class="btn btn-fire" id="goGameUrl" href="#" target="_blank" rel="noopener noreferrer">Official Link</a>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "lava_nexus_hub_v1";
-    const USER_KEY = "lava_nexus_user_v1";
+    const STORE_KEY = "kimi_lava_store_v1";
+    const AUTH_KEY = "kimi_lava_google_user_v1";
+    const MSG_KEY = "kimi_lava_msgs_v1";
+    const LANG_KEY = "kimi_lava_lang_v1";
 
-    const defaultData = {
-      games: [
-        {
-          id: "g1",
-          title: "Free Fire Squad Arena (Online Web Mode)",
-          platform: "ONLINE",
-          storeLabel: "Online Instant Play",
-          url: "https://ff.garena.com/",
-          desc: "Browser එකෙන්ම ඉක්මනින් play කළ හැකි squad action style arena mode (Mobile & PC).",
-          playable: true
-        },
-        {
-          id: "g2",
-          title: "Google Play Store — Mobile Games Hub",
-          platform: "ANDROID",
-          storeLabel: "Play Store",
-          url: "https://play.google.com/store/games",
-          desc: "Android devices සහ PC emulators හරහා thousands of mobile games download කරන්න.",
-          playable: false
-        },
-        {
-          id: "g3",
-          title: "Apple App Store — iOS Games Hub",
-          platform: "IOS",
-          storeLabel: "App Store",
-          url: "https://apps.apple.com/genre/ios-games/id6014",
-          desc: "iPhone සහ iPad සඳහා official iOS games, action, racing සහ battle titles.",
-          playable: false
-        },
-        {
-          id: "g4",
-          title: "PC Desktop Action & Shooter Catalog",
-          platform: "PC",
-          storeLabel: "PC Store",
-          url: "https://store.steampowered.com/",
-          desc: "Windows PC සඳහා high-FPS competitive, survival සහ multiplayer games.",
-          playable: false
-        },
-        {
-          id: "g5",
-          title: "Lava Survivor — Instant Browser Shooter",
-          platform: "ONLINE",
-          storeLabel: "Online Playable",
-          url: "https://poki.com/",
-          desc: "කිසිදු installation එකක් නැතිව Mobile හෝ PC keyboard/mouse මඟින් කෙලින්ම play කරන්න.",
-          playable: true
-        }
-      ],
-      emulators: [
-        {
-          id: "e1",
-          title: "BlueStacks 5 (PC Android Emulator)",
-          platform: "PC",
-          storeLabel: "Android on PC",
-          url: "https://www.bluestacks.com/",
-          desc: "PC එකේ Free Fire සහ අනෙකුත් Android games high FPS සමඟ play කිරීමට ජනප්‍රිය emulator එකකි.",
-          playable: false
-        },
-        {
-          id: "e2",
-          title: "LDPlayer (Lightweight PC Emulator)",
-          platform: "PC",
-          storeLabel: "Android on PC",
-          url: "https://www.ldplayer.net/",
-          desc: "Low-to-mid range PC වල පවා Android games smooth ලෙස ක්‍රීඩා කිරීමට යොදාගත හැක.",
-          playable: false
-        },
-        {
-          id: "e3",
-          title: "NoxPlayer (PC Multi-Instance)",
-          platform: "PC",
-          storeLabel: "Android on PC",
-          url: "https://www.bignox.com/",
-          desc: "Keyboard mapping සහ gamepad support සමඟ PC මත Android apps/games ධාවනය කරන්න.",
-          playable: false
-        }
-      ]
+    const i18n = {
+      si: {
+        dir: "ltr",
+        subTitle: "Mobile & PC Games • Google Sign-In • Paid & Free",
+        heroTitle: "නවතම <span>Mobile &amp; PC Games</span> එකම Gaming Store එකකින්",
+        heroDesc: "Free Fire, GTA V ඇතුළු Mobile සහ PC games සොයන්න, Play කරන්න, Paid apps/games සඳහා ගෙවීම් සිදු කරන්න, Google ගිණුමෙන් පමණක් Sign In වී games එකතු කරන්න.",
+        playBtn: "▶ Browse & Play Games",
+        msgBtn: "✉ Send Private Message",
+        lblGames: "Total Games",
+        lblPaid: "Paid Apps",
+        lblMsgs: "Messages",
+        secGames: "Latest Games & Paid Apps",
+        secInbox: "Private Messages (Signed-In Users)"
+      },
+      en: {
+        dir: "ltr",
+        subTitle: "Mobile & PC Games • Google Sign-In • Paid & Free",
+        heroTitle: "Latest <span>Mobile &amp; PC Games</span> in One Gaming Store",
+        heroDesc: "Browse and play Free Fire, GTA V, and more across Mobile & PC, pay for paid apps, and sign in with Google to add games or send messages.",
+        playBtn: "▶ Browse & Play Games",
+        msgBtn: "✉ Send Private Message",
+        lblGames: "Total Games",
+        lblPaid: "Paid Apps",
+        lblMsgs: "Messages",
+        secGames: "Latest Games & Paid Apps",
+        secInbox: "Private Messages (Signed-In Users)"
+      },
+      ta: {
+        dir: "ltr",
+        subTitle: "மொபைல் & PC கேம்கள் • Google உள்நுழைவு • கட்டண & இலவச",
+        heroTitle: "புதிய <span>Mobile &amp; PC Games</span> ஒரே Gaming Store-இல்",
+        heroDesc: "Free Fire, GTA V மற்றும் பல Mobile & PC கேம்களை விளையாடுங்கள், கட்டண செயலிகளை வாங்குங்கள், Google மூலம் உள்நுழைந்து கேம்களை சேர்க்கவும்.",
+        playBtn: "▶ கேம்களைப் பார்க்கவும்",
+        msgBtn: "✉ தனிப்பட்ட செய்தி அனுப்பவும்",
+        lblGames: "மொத்த கேம்கள்",
+        lblPaid: "கட்டண ஆப்ஸ்",
+        lblMsgs: "செய்திகள்",
+        secGames: "புதிய கேம்கள் & கட்டண ஆப்ஸ்",
+        secInbox: "தனிப்பட்ட செய்திகள்"
+      },
+      es: {
+        dir: "ltr",
+        subTitle: "Juegos Móvil y PC • Acceso Google • Gratis y Pago",
+        heroTitle: "Últimos <span>Juegos Móvil y PC</span> en una Tienda Gaming",
+        heroDesc: "Explora y juega Free Fire, GTA V y más en Móvil y PC, paga apps de pago e inicia sesión con Google para agregar juegos.",
+        playBtn: "▶ Ver y Jugar",
+        msgBtn: "✉ Enviar Mensaje",
+        lblGames: "Juegos",
+        lblPaid: "Apps de Pago",
+        lblMsgs: "Mensajes",
+        secGames: "Últimos Juegos y Apps de Pago",
+        secInbox: "Mensajes Privados"
+      },
+      fr: {
+        dir: "ltr",
+        subTitle: "Jeux Mobile & PC • Connexion Google • Gratuits & Payants",
+        heroTitle: "Derniers <span>Jeux Mobile &amp; PC</span> dans une Boutique Gaming",
+        heroDesc: "Découvrez Free Fire, GTA V et plus sur Mobile et PC, achetez des apps payantes et connectez-vous avec Google.",
+        playBtn: "▶ Parcourir et Jouer",
+        msgBtn: "✉ Envoyer un Message",
+        lblGames: "Jeux",
+        lblPaid: "Apps Payantes",
+        lblMsgs: "Messages",
+        secGames: "Derniers Jeux et Apps Payantes",
+        secInbox: "Messages Privés"
+      },
+      ja: {
+        dir: "ltr",
+        subTitle: "モバイル＆PCゲーム • Googleログイン • 無料＆有料",
+        heroTitle: "最新<span>モバイル＆PCゲーム</span>を1つのゲームストアで",
+        heroDesc: "Free FireやGTA Vなどのゲームを検索・プレイし、有料アプリを購入、Googleサインインでゲームを追加できます。",
+        playBtn: "▶ ゲームを見る",
+        msgBtn: "✉ メッセージを送る",
+        lblGames: "ゲーム数",
+        lblPaid: "有料アプリ",
+        lblMsgs: "メッセージ",
+        secGames: "最新ゲーム＆有料アプリ",
+        secInbox: "プライベートメッセージ"
+      },
+      ar: {
+        dir: "rtl",
+        subTitle: "ألعاب الموبايل والكمبيوتر • تسجيل دخول Google • مجاني ومدفوع",
+        heroTitle: "أحدث <span>ألعاب الموبايل والكمبيوتر</span> في متجر ألعاب واحد",
+        heroDesc: "تصفح والعب Free Fire وGTA V والمزيد على الموبايل والكمبيوتر، ادفع للتطبيقات المدفوعة، وسجل دخولك عبر Google.",
+        playBtn: "▶ تصفح والعب",
+        msgBtn: "✉ إرسال رسالة خاصة",
+        lblGames: "إجمالي الألعاب",
+        lblPaid: "تطبيقات مدفوعة",
+        lblMsgs: "الرسائل",
+        secGames: "أحدث الألعاب والتطبيقات المدفوعة",
+        secInbox: "الرسائل الخاصة"
+      }
     };
 
-    function loadHubData() {
+    const defaultItems = [
+      {
+        id: "item1",
+        title: "Free Fire (Mobile / PC Emulator)",
+        platform: "MOBILE",
+        type: "FREE",
+        price: 0,
+        url: "https://ff.garena.com/",
+        desc: "Battle royale action game — Mobile සහ PC emulator මඟින් play කළ හැක.",
+        playable: true
+      },
+      {
+        id: "item2",
+        title: "Grand Theft Auto V (GTA 5)",
+        platform: "PC",
+        type: "PAID",
+        price: 29.99,
+        url: "https://www.rockstargames.com/gta-v",
+        desc: "Open-world action adventure on PC — Paid title demo checkout included.",
+        playable: true
+      },
+      {
+        id: "item3",
+        title: "Lava Fire Web Blitz (Instant Play)",
+        platform: "PC",
+        type: "FREE",
+        price: 0,
+        url: "https://poki.com/",
+        desc: "ඕනෑම කෙනෙකුට browser එකෙන් කෙලින්ම play කළ හැකි arcade action.",
+        playable: true
+      },
+      {
+        id: "item4",
+        title: "Pro Game Booster & Controller Suite",
+        platform: "MOBILE",
+        type: "PAID",
+        price: 4.99,
+        url: "https://play.google.com/store/games",
+        desc: "Paid mobile gaming utility app — ගෙවීම් සිදු කර ලබාගත හැක.",
+        playable: false
+      }
+    ];
+
+    function loadItems() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultData);
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return structuredClone(defaultItems);
         const parsed = JSON.parse(raw);
-        return {
-          games: Array.isArray(parsed.games) ? parsed.games : structuredClone(defaultData.games),
-          emulators: Array.isArray(parsed.emulators) ? parsed.emulators : structuredClone(defaultData.emulators)
-        };
+        return Array.isArray(parsed) ? parsed : structuredClone(defaultItems);
       } catch {
-        return structuredClone(defaultData);
+        return structuredClone(defaultItems);
       }
     }
 
-    function saveHubData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(hubData));
+    function saveItems() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(items));
     }
 
-    let hubData = loadHubData();
-    let activeFilter = "ALL";
-    let searchQuery = "";
+    function loadMsgs() {
+      try {
+        const raw = localStorage.getItem(MSG_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
 
-    function scrollToSection(id) {
+    function saveMsgs(list) {
+      localStorage.setItem(MSG_KEY, JSON.stringify(list));
+    }
+
+    function getGoogleUser() {
+      try {
+        const raw = localStorage.getItem(AUTH_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    let items = loadItems();
+    let activeFilter = "ALL";
+    let queryText = "";
+
+    function scrollToEl(id) {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     }
 
-    function renderAll() {
-      const q = searchQuery.trim().toLowerCase();
-
-      const filteredGames = hubData.games.filter((item) => {
-        const matchesPlatform = activeFilter === "ALL" || item.platform === activeFilter;
-        const matchesQuery =
-          !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.desc.toLowerCase().includes(q) ||
-          item.storeLabel.toLowerCase().includes(q);
-        return matchesPlatform && matchesQuery;
-      });
-
-      const gamesGrid = document.getElementById("gamesGrid");
-      gamesGrid.innerHTML = filteredGames.length
-        ? filteredGames
-            .map(
-              (g) => `
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <div class="badges">
-                  <span class="badge">${escapeHtml(g.platform)}</span>
-                  <span class="badge store">${escapeHtml(g.storeLabel)}</span>
-                </div>
-              </div>
-              <h4>${escapeHtml(g.title)}</h4>
-              <p>${escapeHtml(g.desc)}</p>
-            </div>
-            <div class="card-footer">
-              ${
-                g.playable
-                  ? `<button class="btn btn-primary" onclick="openPlayArena('${escapeAttr(g.title)}', '${escapeAttr(g.url)}')">▶ Play Online</button>`
-                  : ""
-              }
-              <a class="btn" href="${escapeAttr(g.url)}" target="_blank" rel="noopener noreferrer">Open Store / Link</a>
-            </div>
-          </article>
-        `
-            )
-            .join("")
-        : `<p style="color:var(--text-muted);">සෙවුමට ගැළපෙන Game හෝ Store item හමු නොවීය.</p>`;
-
-      const filteredEmulators = hubData.emulators.filter((em) => {
-        return (
-          !q ||
-          em.title.toLowerCase().includes(q) ||
-          em.desc.toLowerCase().includes(q)
-        );
-      });
-
-      const emulatorsGrid = document.getElementById("emulatorsGrid");
-      emulatorsGrid.innerHTML = filteredEmulators
-        .map(
-          (em) => `
-        <article class="card">
-          <div>
-            <div class="badges">
-              <span class="badge">PC EMULATOR</span>
-              <span class="badge store">${escapeHtml(em.storeLabel)}</span>
-            </div>
-            <h4>${escapeHtml(em.title)}</h4>
-            <p>${escapeHtml(em.desc)}</p>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-primary" href="${escapeAttr(em.url)}" target="_blank" rel="noopener noreferrer">Get Emulator for PC</a>
-          </div>
-        </article>
-      `
-        )
-        .join("");
-
-      document.getElementById("statGamesCount").textContent = hubData.games.length;
-      document.getElementById("statEmulatorsCount").textContent = hubData.emulators.length;
-    }
-
-    function escapeHtml(str) {
-      return String(str)
+    function esc(v) {
+      return String(v)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, "&#39;");
+    function escAttr(v) {
+      return esc(v).replace(/'/g, "&#39;");
     }
 
-    // Platform Tabs
-    document.getElementById("platformTabs").addEventListener("click", (e) => {
+    function applyLang(lang) {
+      const pack = i18n[lang] || i18n.si;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = pack.dir;
+      document.getElementById("subTitleText").textContent = pack.subTitle;
+      document.getElementById("heroTitle").innerHTML = pack.heroTitle;
+      document.getElementById("heroDesc").textContent = pack.heroDesc;
+      document.getElementById("heroPlayBtn").textContent = pack.playBtn;
+      document.getElementById("heroMsgBtn").textContent = pack.msgBtn;
+      document.getElementById("lblGames").textContent = pack.lblGames;
+      document.getElementById("lblPaid").textContent = pack.lblPaid;
+      document.getElementById("lblMsgs").textContent = pack.lblMsgs;
+      document.getElementById("secGamesTitle").textContent = pack.secGames;
+      document.getElementById("secInboxTitle").textContent = pack.secInbox;
+      localStorage.setItem(LANG_KEY, lang);
+    }
+
+    function renderStore() {
+      const q = queryText.trim().toLowerCase();
+      const filtered = items.filter((it) => {
+        const fOk =
+          activeFilter === "ALL" ||
+          it.type === activeFilter ||
+          it.platform === activeFilter;
+        const qOk =
+          !q ||
+          it.title.toLowerCase().includes(q) ||
+          it.desc.toLowerCase().includes(q) ||
+          it.platform.toLowerCase().includes(q);
+        return fOk && qOk;
+      });
+
+      const grid = document.getElementById("gamesGrid");
+      grid.innerHTML = filtered.length
+        ? filtered
+            .map(
+              (it) => `
+          <article class="card">
+            <div>
+              <div class="badges">
+                <span class="badge">${esc(it.platform)}</span>
+                <span class="badge ${it.type === "PAID" ? "price" : ""}">
+                  ${it.type === "PAID" ? `PAID • $${Number(it.price || 0).toFixed(2)}` : "FREE"}
+                </span>
+              </div>
+              <h4>${esc(it.title)}</h4>
+              <p>${esc(it.desc)}</p>
+            </div>
+            <div class="card-actions">
+              ${
+                it.playable
+                  ? `<button class="btn btn-fire" onclick="openArena('${escAttr(it.title)}', '${escAttr(it.url)}')">▶ Play</button>`
+                  : ""
+              }
+              ${
+                it.type === "PAID"
+                  ? `<button class="btn" onclick="openPay('${escAttr(it.title)}', ${Number(it.price || 0)})">💳 Pay $${Number(it.price || 0).toFixed(2)}</button>`
+                  : `<a class="btn" href="${escAttr(it.url)}" target="_blank" rel="noopener noreferrer">Open</a>`
+              }
+            </div>
+          </article>
+        `
+            )
+            .join("")
+        : `<p style="color:var(--text-dim);">No matching games found.</p>`;
+
+      const msgs = loadMsgs();
+      const inbox = document.getElementById("inboxList");
+      inbox.innerHTML = msgs.length
+        ? msgs
+            .map(
+              (m) => `
+          <div class="msg-item">
+            <small>From: ${esc(m.name)} (${esc(m.email)}) • ${esc(m.time)}</small>
+            <div>${esc(m.text)}</div>
+          </div>
+        `
+            )
+            .join("")
+        : `<p style="color:var(--text-dim);font-size:0.86rem;">No private messages yet. Sign in with Google to send one.</p>`;
+
+      document.getElementById("countGames").textContent = items.length;
+      document.getElementById("countPaid").textContent = items.filter((x) => x.type === "PAID").length;
+      document.getElementById("countMsgs").textContent = msgs.length;
+    }
+
+    document.getElementById("langSelect").addEventListener("change", (e) => applyLang(e.target.value));
+
+    document.getElementById("filterTabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       activeFilter = btn.dataset.filter;
-      renderAll();
+      renderStore();
     });
 
-    // Search
     document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderAll();
+      queryText = e.target.value;
+      renderStore();
     });
 
-    // Modal Open / Close
-    function openModal(id) {
-      document.getElementById(id)?.classList.add("open");
+    function openBox(id) {
+      document.getElementById(id)?.classList.add("show");
     }
-    function closeModal(id) {
-      document.getElementById(id)?.classList.remove("open");
+    function closeBox(id) {
+      document.getElementById(id)?.classList.remove("show");
       if (id === "playModal") stopArena();
     }
 
-    document.getElementById("openAuthBtn").addEventListener("click", () => openModal("authModal"));
-    document.getElementById("openUpdateBtn").addEventListener("click", () => openModal("updateModal"));
+    document.getElementById("openGoogleBtn").addEventListener("click", () => openBox("googleModal"));
 
-    document.querySelectorAll("[data-close]").forEach((btn) => {
-      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    document.getElementById("openAddBtn").addEventListener("click", () => {
+      if (!getGoogleUser()) {
+        openBox("googleModal");
+        return;
+      }
+      openBox("addModal");
     });
 
-    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) closeModal(backdrop.id);
+    document.getElementById("openMsgBtn").addEventListener("click", () => {
+      if (!getGoogleUser()) {
+        openBox("googleModal");
+        return;
+      }
+      openBox("msgModal");
+    });
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeBox(btn.dataset.close));
+    });
+
+    document.querySelectorAll(".modal-bg").forEach((bg) => {
+      bg.addEventListener("click", (e) => {
+        if (e.target === bg) closeBox(bg.id);
       });
     });
 
-    // Auth Handling
-    function syncUserUI() {
-      const raw = localStorage.getItem(USER_KEY);
-      const chip = document.getElementById("userChip");
-      if (!raw) {
-        chip.style.display = "none";
+    function syncGoogleUI() {
+      const u = getGoogleUser();
+      const badge = document.getElementById("userBadge");
+      if (!u) {
+        badge.style.display = "none";
         return;
       }
-      const user = JSON.parse(raw);
-      chip.style.display = "flex";
-      document.getElementById("userName").textContent = `${user.name} (${user.email})`;
-      document.getElementById("userAvatar").textContent = (user.name || "G")[0].toUpperCase();
+      badge.style.display = "flex";
+      document.getElementById("userLabel").textContent = `${u.name} (${u.email})`;
+      document.getElementById("userDot").textContent = (u.name || "G")[0].toUpperCase();
     }
 
-    document.getElementById("authForm").addEventListener("submit", (e) => {
+    document.getElementById("googleForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const email = document.getElementById("gmailInput").value.trim();
-      const name = document.getElementById("displayNameInput").value.trim();
-      localStorage.setItem(USER_KEY, JSON.stringify({ email, name }));
-      syncUserUI();
-      closeModal("authModal");
+      const email = document.getElementById("googleEmail").value.trim().toLowerCase();
+      const name = document.getElementById("googleName").value.trim();
+      if (!email.endsWith("@gmail.com")) return;
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ email, name }));
+      syncGoogleUI();
+      closeBox("googleModal");
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      localStorage.removeItem(USER_KEY);
-      syncUserUI();
+      localStorage.removeItem(AUTH_KEY);
+      syncGoogleUI();
     });
 
-    // Add / Update Hub Item
-    document.getElementById("updateForm").addEventListener("submit", (e) => {
+    document.getElementById("addGameForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const type = document.getElementById("itemType").value;
-      const title = document.getElementById("itemTitle").value.trim();
-      const platform = document.getElementById("itemPlatform").value;
-      const url = document.getElementById("itemUrl").value.trim() || "#";
-      const desc = document.getElementById("itemDesc").value.trim();
-
-      const newItem = {
-        id: "item_" + Date.now(),
-        title,
-        platform,
-        storeLabel: platform === "ONLINE" ? "Online Playable" : `${platform} Hub`,
-        url,
-        desc,
-        playable: platform === "ONLINE"
-      };
-
-      if (type === "EMULATOR") {
-        hubData.emulators.unshift(newItem);
-      } else {
-        hubData.games.unshift(newItem);
+      if (!getGoogleUser()) {
+        openBox("googleModal");
+        return;
       }
-
-      saveHubData();
-      renderAll();
+      const type = document.getElementById("gType").value;
+      const priceVal = parseFloat(document.getElementById("gPrice").value) || 0;
+      const newEntry = {
+        id: "g_" + Date.now(),
+        title: document.getElementById("gTitle").value.trim(),
+        platform: document.getElementById("gPlatform").value,
+        type,
+        price: type === "PAID" ? Math.max(0.99, priceVal) : 0,
+        url: document.getElementById("gUrl").value.trim() || "#",
+        desc: document.getElementById("gDesc").value.trim(),
+        playable: true
+      };
+      items.unshift(newEntry);
+      saveItems();
+      renderStore();
       e.target.reset();
-      closeModal("updateModal");
+      closeBox("addModal");
     });
 
-    // Built-in Online Playable Mini Arena (Mobile Touch + PC Keyboard/Mouse)
-    let arenaTimer = null;
-    let player = { x: 310, y: 310, w: 46, h: 16 };
-    let target = { x: 200, y: 40, r: 14, vy: 3.2 };
+    function openPay(title, price) {
+      document.getElementById("payTitle").textContent = `Pay — ${title}`;
+      document.getElementById("paySummary").textContent = `Amount Due: $${Number(price).toFixed(2)}`;
+      const u = getGoogleUser();
+      if (u) document.getElementById("payerEmail").value = u.email;
+      openBox("payModal");
+    }
+
+    document.getElementById("payForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Demo payment recorded. Connect a real payment gateway before collecting real money.");
+      e.target.reset();
+      closeBox("payModal");
+    });
+
+    document.getElementById("msgForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = getGoogleUser();
+      if (!u) {
+        openBox("googleModal");
+        return;
+      }
+      const list = loadMsgs();
+      list.unshift({
+        name: u.name,
+        email: u.email,
+        text: document.getElementById("msgText").value.trim(),
+        time: new Date().toLocaleString()
+      });
+      saveMsgs(list);
+      renderStore();
+      e.target.reset();
+      closeBox("msgModal");
+    });
+
+    // Playable Mini Arena
+    let timer = null;
     let score = 0;
+    const canvas = document.getElementById("arenaCanvas");
+    const ctx = canvas.getContext("2d");
+    let bar = { x: 265, y: 282, w: 60, h: 14 };
+    let orb = { x: 180, y: 26, r: 12, vy: 3.2 };
     const keys = {};
 
-    const canvas = document.getElementById("miniArena");
-    const ctx = canvas.getContext("2d");
-
-    function openPlayArena(title, url) {
-      document.getElementById("playModalTitle").textContent = title;
-      document.getElementById("externalPlayLink").href = url || "#";
-      openModal("playModal");
+    function openArena(title, url) {
+      document.getElementById("playTitle").textContent = title;
+      document.getElementById("goGameUrl").href = url || "#";
+      openBox("playModal");
       resetArena();
     }
 
     function resetArena() {
       stopArena();
       score = 0;
-      player = { x: canvas.width / 2 - 23, y: canvas.height - 34, w: 54, h: 16 };
-      spawnTarget();
-      updateScoreText();
-      arenaTimer = setInterval(loopArena, 1000 / 60);
+      bar = { x: canvas.width / 2 - 30, y: canvas.height - 34, w: 60, h: 14 };
+      spawnOrb();
+      drawScore();
+      timer = setInterval(stepArena, 1000 / 60);
     }
 
     function stopArena() {
-      if (arenaTimer) {
-        clearInterval(arenaTimer);
-        arenaTimer = null;
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
       }
     }
 
-    function spawnTarget() {
-      target = {
-        x: 30 + Math.random() * (canvas.width - 60),
-        y: 24,
-        r: 13,
-        vy: 3.1 + Math.min(4.5, score * 0.15)
+    function spawnOrb() {
+      orb = {
+        x: 28 + Math.random() * (canvas.width - 56),
+        y: 22,
+        r: 12,
+        vy: 3.1 + Math.min(4.5, score * 0.14)
       };
     }
 
-    function updateScoreText() {
-      document.getElementById("scoreText").textContent =
-        `Score: ${score} | Controls: Mouse / Touch / Arrow Keys`;
+    function drawScore() {
+      document.getElementById("playScore").textContent =
+        `Score: ${score} | Mouse / Touch / Arrows`;
     }
 
-    function loopArena() {
-      if (keys["ArrowLeft"] || keys["a"]) player.x -= 6;
-      if (keys["ArrowRight"] || keys["d"]) player.x += 6;
-      player.x = Math.max(0, Math.min(canvas.width - player.w, player.x));
+    function stepArena() {
+      if (keys["ArrowLeft"] || keys["a"]) bar.x -= 6;
+      if (keys["ArrowRight"] || keys["d"]) bar.x += 6;
+      bar.x = Math.max(0, Math.min(canvas.width - bar.w, bar.x));
 
-      target.y += target.vy;
+      orb.y += orb.vy;
 
-      // Catch check
       if (
-        target.y + target.r >= player.y &&
-        target.y - target.r <= player.y + player.h &&
-        target.x >= player.x - 6 &&
-        target.x <= player.x + player.w + 6
+        orb.y + orb.r >= bar.y &&
+        orb.y - orb.r <= bar.y + bar.h &&
+        orb.x >= bar.x - 6 &&
+        orb.x <= bar.x + bar.w + 6
       ) {
         score += 10;
-        updateScoreText();
-        spawnTarget();
-      } else if (target.y - target.r > canvas.height) {
+        drawScore();
+        spawnOrb();
+      } else if (orb.y - orb.r > canvas.height) {
         score = Math.max(0, score - 5);
-        updateScoreText();
-        spawnTarget();
+        drawScore();
+        spawnOrb();
       }
 
-      ctx.fillStyle = "#090303";
+      ctx.fillStyle = "#080303";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Lava embers
-      ctx.fillStyle = "rgba(255, 70, 0, 0.25)";
+      ctx.fillStyle = "rgba(255, 80, 0, 0.25)";
       ctx.fillRect(0, canvas.height - 6, canvas.width, 6);
 
-      // Target orb
       ctx.beginPath();
-      ctx.arc(target.x, target.y, target.r, 0, Math.PI * 2);
-      ctx.fillStyle = "#ff5a00";
+      ctx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
+      ctx.fillStyle = "#ff5e00";
       ctx.fill();
 
-      // Player bar
-      ctx.fillStyle = "#ff1e2d";
-      ctx.fillRect(player.x, player.y, player.w, player.h);
+      ctx.fillStyle = "#ff1b2d";
+      ctx.fillRect(bar.x, bar.y, bar.w, bar.h);
     }
 
     window.addEventListener("keydown", (e) => { keys[e.key] = true; });
     window.addEventListener("keyup", (e) => { keys[e.key] = false; });
 
     canvas.addEventListener("mousemove", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      player.x = (e.clientX - rect.left) * scaleX - player.w / 2;
+      const r = canvas.getBoundingClientRect();
+      bar.x = ((e.clientX - r.left) * (canvas.width / r.width)) - bar.w / 2;
     });
 
     canvas.addEventListener("touchmove", (e) => {
       e.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      const touch = e.touches[0];
-      player.x = (touch.clientX - rect.left) * scaleX - player.w / 2;
+      const r = canvas.getBoundingClientRect();
+      const t = e.touches[0];
+      bar.x = ((t.clientX - r.left) * (canvas.width / r.width)) - bar.w / 2;
     }, { passive: false });
 
-    document.getElementById("restartArenaBtn").addEventListener("click", resetArena);
+    document.getElementById("restartBtn").addEventListener("click", resetArena);
 
-    syncUserUI();
-    renderAll();
+    const savedLang = localStorage.getItem(LANG_KEY) || "si";
+    document.getElementById("langSelect").value = savedLang;
+    applyLang(savedLang);
+    syncGoogleUI();
+    renderStore();
   </script>
 </body>
 </html>
